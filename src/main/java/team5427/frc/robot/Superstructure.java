@@ -24,6 +24,7 @@ public final class Superstructure {
     AUTO_ALIGN,
     INTAKE_ASSISTANCE,
     AUTON,
+    X_LOCKED,
     DISABLED
   }
 
@@ -267,6 +268,7 @@ public final class Superstructure {
     public static final Trigger kAutoAlign = swerveStateIs(SwerveStates.AUTO_ALIGN);
     public static final Trigger kIntakeAssistance = swerveStateIs(SwerveStates.INTAKE_ASSISTANCE);
     public static final Trigger kAuton = swerveStateIs(SwerveStates.AUTON);
+    public static final Trigger kXLocked = swerveStateIs(SwerveStates.X_LOCKED);
     public static final Trigger kDisabled = swerveStateIs(SwerveStates.DISABLED);
   }
 
