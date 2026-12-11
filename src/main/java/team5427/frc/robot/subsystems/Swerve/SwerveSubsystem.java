@@ -1,7 +1,10 @@
 package team5427.frc.robot.subsystems.Swerve;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Kilogram;
 import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.MetersPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Volts;
 
 import com.ctre.phoenix6.Utils;
@@ -74,8 +77,7 @@ public class SwerveSubsystem extends SubsystemBase
   public static DriveTrainSimulationConfig mapleSimConfig;
 
   private final SysIdRoutine m_driveSysId;
-  private final SysIdRoutine m_turnSysId;
-  private final SysIdRoutine m_angularSysId;
+  private final SysIdRoutine m_steerSysId;
 
   private OdometryConsumer odometryConsumer;
 
@@ -192,37 +194,46 @@ public class SwerveSubsystem extends SubsystemBase
             new SysIdRoutine.Config(
                 null,
                 null,
-                null
-                // , (state) -> Logger.recordOutput("SysId/SwerveSysIdState", state.toString())
+                null,
+                (state) -> Logger.recordOutput("SysId/DriveSysIdState", state.toString())
             ),
             new SysIdRoutine.Mechanism(
                 (voltage) -> {
-                  // runDriveCharacterization(voltage.in(Volts));
-                }, null, this));
-    m_turnSysId =
+                  for (SwerveModule swerveModule : swerveModules) {
+                    swerveModule.runDriveCharacterization(voltage.in(Volts));
+                  }
+                }, 
+                (log) -> {
+                  String[] moduleNames = {"FrontLeft", "FrontRight", "RearLeft", "RearRight"};
+                  for (int i = 0; i < 4; i++) {
+                    log.motor(moduleNames[i])
+                      .voltage(swerveModules[i].inputs.driveMotorVoltage)
+                      .linearPosition(Meters.of(swerveModules[i].inputs.currentModulePosition.distanceMeters))
+                      .linearVelocity(MetersPerSecond.of(swerveModules[i].inputs.driveMotorMetersPerSecond));
+                  }
+                }, this));
+    m_steerSysId =
         new SysIdRoutine(
             new SysIdRoutine.Config(
                 null,
                 null,
-                null
-                // , (state) -> Logger.recordOutput("SysId/SwerveSysIdState", state.toString())
+                null,
+                (state) -> Logger.recordOutput("SysId/SteerSysIdState", state.toString())
             ),
             new SysIdRoutine.Mechanism(
                 (voltage) -> {
-                  // runDriveCharacterization(voltage.in(Volts));
-                }, null, this));
-    m_angularSysId =
-        new SysIdRoutine(
-            new SysIdRoutine.Config(
-                null,
-                null,
-                null
-                // , (state) -> Logger.recordOutput("SysId/SwerveSysIdState", state.toString())
-            ),
-            new SysIdRoutine.Mechanism(
-                (voltage) -> {
-                  // runDriveCharacterization(voltage.in(Volts));
-                }, null, this));
+                  for (SwerveModule swerveModule : swerveModules) {
+                    swerveModule.runSteerCharacterization(voltage.in(Volts));
+                  }
+                }, 
+                (log) -> {
+                  String[] moduleNames = {"FrontLeft", "FrontRight", "RearLeft", "RearRight"};
+                  for (int i = 0; i < 4; i++) {
+                    log.motor(moduleNames[i])
+                      .voltage(swerveModules[i].inputs.steerMotorVoltage)
+                      .angularPosition(Degrees.of(swerveModules[i].inputs.steerPosition.getDegrees()));
+                  }
+                }, this));
   }
 
   @Override
@@ -304,13 +315,11 @@ public class SwerveSubsystem extends SubsystemBase
 
   @Override
   public void runTurnCharacterizationDynamic(SysIdRoutine.Direction direction) {
-    m_turnSysId.dynamic(direction);
+    m_steerSysId.dynamic(direction);
   }
 
-  @Override
-  public void runDrivetrainAngularCharacterizationDynamic(SysIdRoutine.Direction direction) {
-    m_angularSysId.dynamic(direction);
-  }
+  // @Override
+  // public void runDrivetrainAngularCharacterizationDynamic(SysIdRoutine.Direction direction) {}
 
   @Override
   public void runDriveCharacterizationQuasistatic(SysIdRoutine.Direction direction) {
@@ -319,13 +328,11 @@ public class SwerveSubsystem extends SubsystemBase
 
   @Override
   public void runTurnCharacterizationQuasistatic(SysIdRoutine.Direction direction) {
-    m_turnSysId.quasistatic(direction);
+    m_steerSysId.quasistatic(direction);
   }
 
-  @Override
-  public void runDrivetrainAngularCharacterizationQuasistatic(SysIdRoutine.Direction direction) {
-    m_angularSysId.quasistatic(direction);
-  }
+  // @Override
+  // public void runDrivetrainAngularCharacterizationQuasistatic(SysIdRoutine.Direction direction) {}
 
   @Override
   public double scaleDriveComponents(double velocity) {

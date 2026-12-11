@@ -22,6 +22,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import org.ironmaple.simulation.SimulatedArena;
 import org.littletonrobotics.junction.Logger;
 import team5427.frc.robot.Constants.DriverConstants;
+import team5427.frc.robot.io.CharacterizationControls;
 import team5427.frc.robot.io.DriverProfiles;
 import team5427.frc.robot.io.OperatorControls;
 import team5427.frc.robot.io.PilotingControls;
@@ -107,6 +108,10 @@ public class RobotContainer {
         DriverProfiles.kSelectedDriverState.modeType.equals(DriverProfiles.DriverModeType.SINGLE)
             ? new CommandXboxController(DriverConstants.kDriverJoystickPort)
             : new CommandXboxController(DriverConstants.kOperatorJoystickPort));
+    new CharacterizationControls(
+        DriverProfiles.kSelectedDriverState.modeType.equals(DriverProfiles.DriverModeType.SINGLE)
+            ? new CommandXboxController(DriverConstants.kCharacterizationJoystickPort)
+            : new CommandXboxController(DriverConstants.kCharacterizationJoystickPort));
   }
 
   /**

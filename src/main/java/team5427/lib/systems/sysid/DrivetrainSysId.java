@@ -9,11 +9,11 @@ public interface DrivetrainSysId {
 
   public void runTurnCharacterizationDynamic(SysIdRoutine.Direction direction);
 
-  public void runDrivetrainAngularCharacterizationDynamic(SysIdRoutine.Direction direction);
+  // public void runDrivetrainAngularCharacterizationDynamic(SysIdRoutine.Direction direction);
 
   public void runDriveCharacterizationQuasistatic(SysIdRoutine.Direction direction);
 
   public void runTurnCharacterizationQuasistatic(SysIdRoutine.Direction direction);
 
-  public void runDrivetrainAngularCharacterizationQuasistatic(SysIdRoutine.Direction direction);
+  // public void runDrivetrainAngularCharacterizationQuasistatic(SysIdRoutine.Direction direction);
 }
