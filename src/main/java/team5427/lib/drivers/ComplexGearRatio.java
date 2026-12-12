@@ -12,6 +12,7 @@ public class ComplexGearRatio {
     this.stages = stages;
   }
 
+  // Output/Input
   public double getMathematicalGearRatio() {
     double gearing = stages[0];
 
@@ -22,6 +23,7 @@ public class ComplexGearRatio {
     return gearing;
   }
 
+  // Input/Output
   public double getSensorToMechanismRatio() {
     double gearing = Math.pow(stages[0], -1);
 

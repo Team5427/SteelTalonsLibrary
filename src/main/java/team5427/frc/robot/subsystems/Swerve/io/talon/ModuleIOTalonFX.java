@@ -150,13 +150,15 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
     BaseStatusSignal.setUpdateFrequencyForAll(
         Constants.kOdometryFrequency, driveMotorPosition, steerMotorPosition);
     BaseStatusSignal.setUpdateFrequencyForAll(
-        50.0,
+        Constants.kMediumPriorityUpdateFrequency,
         driveMotorVoltage,
         steerMotorVoltage,
         driveMotorCurrent,
         steerMotorCurrent,
         absolutePosition,
-        driveMotorVelocity);
+        driveMotorVelocity,
+        driveTorqueCurrent,
+        steerTorqueCurrent);
 
     ParentDevice.optimizeBusUtilizationForAll(
         driveMotor.getTalonFX(), steerMotor.getTalonFX(), cancoder);
@@ -225,13 +227,15 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
     BaseStatusSignal.setUpdateFrequencyForAll(
         Constants.kOdometryFrequency, driveMotorPosition, steerMotorPosition);
     BaseStatusSignal.setUpdateFrequencyForAll(
-        50.0,
+        Constants.kMediumPriorityUpdateFrequency,
         driveMotorVoltage,
         steerMotorVoltage,
         driveMotorCurrent,
         steerMotorCurrent,
         absolutePosition,
-        driveMotorVelocity);
+        driveMotorVelocity,
+        driveTorqueCurrent,
+        steerTorqueCurrent);
 
     ParentDevice.optimizeBusUtilizationForAll(
         driveMotor.getTalonFX(), steerMotor.getTalonFX(), cancoder);
@@ -250,7 +254,9 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
         driveMotorCurrent,
         steerMotorCurrent,
         driveMotorVelocity,
-        absolutePosition);
+        absolutePosition,
+        driveTorqueCurrent,
+        steerTorqueCurrent);
 
     inputs.absolutePosition = Rotation2d.fromRotations(absolutePosition.getValue().in(Rotations));
 
@@ -307,7 +313,7 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
         Amps.of(
             (wheelTorque.in(NewtonMeter)
                     / driveMotor.getTalonFX().getMotorKT().refresh().getValueAsDouble())
-                * (driveMotor.getMotorConfiguration().gearRatio.getSensorToMechanismRatio())));
+                * (driveMotor.getMotorConfiguration().gearRatio.getMathematicalGearRatio())));
   }
 
   /**

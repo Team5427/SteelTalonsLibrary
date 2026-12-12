@@ -70,7 +70,7 @@ public class SwerveModule {
   }
 
   public void setModuleState(SwerveModuleState state) {
-    SwerveModuleState newState = state;
+    SwerveModuleState newState = new SwerveModuleState(state.speedMetersPerSecond, state.angle);
     switch (Constants.currentMode) {
       case REPLAY:
       case REAL:
@@ -90,7 +90,7 @@ public class SwerveModule {
   }
 
   public void setModuleState(SwerveModuleState state, DriveFeedforwards driveFeedforwards) {
-    SwerveModuleState newState = state;
+    SwerveModuleState newState = new SwerveModuleState(state.speedMetersPerSecond, state.angle);
     switch (Constants.currentMode) {
       case REPLAY:
       case REAL:
@@ -107,6 +107,7 @@ public class SwerveModule {
           io.setDriveFeedForward(
               driveFeedforwards.robotRelativeForcesX()[index],
               driveFeedforwards.robotRelativeForcesY()[index]);
+          newState.optimize(inputs.absolutePosition);
           io.setModuleState(newState);
         }
         break;
@@ -176,7 +177,7 @@ public class SwerveModule {
   /** Runs the module with the specified output while moving at zero speed. */
   public void runSteerCharacterization(double output) {
     // Characterizing TorqueCurrentFOC for steer usually doesnt work.
-    io.setSteerPositionSetpoint(Amps.of(output));
+    io.setSteerPositionSetpoint(Volts.of(output));
     // io.setSteerPositionSetpoint(Volts.of(output));
     io.setDriveSpeedSetpoint(MetersPerSecond.of(0.0));
   }

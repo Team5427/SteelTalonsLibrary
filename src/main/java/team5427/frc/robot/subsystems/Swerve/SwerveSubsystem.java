@@ -43,7 +43,9 @@ import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import team5427.frc.robot.Constants;
 import team5427.frc.robot.Constants.Mode;
+import team5427.frc.robot.Superstructure.SwerveStates;
 import team5427.frc.robot.RobotPose;
+import team5427.frc.robot.Superstructure;
 import team5427.frc.robot.generated.TunerConstants;
 import team5427.frc.robot.subsystems.Swerve.gyro.GyroIO;
 import team5427.frc.robot.subsystems.Swerve.gyro.GyroIOInputsAutoLogged;
@@ -74,10 +76,14 @@ public class SwerveSubsystem extends SubsystemBase
   private DriveFeedforwards driveFeedforwards;
   @Getter private SwerveDriveSimulation kDriveSimulation;
 
+  private Rotation2d rawGyroRotation = Rotation2d.kZero;
+
   public static DriveTrainSimulationConfig mapleSimConfig;
 
   private final SysIdRoutine m_driveSysId;
   private final SysIdRoutine m_steerSysId;
+
+  private String[] moduleNames = {"FrontLeft", "FrontRight", "RearLeft", "RearRight"};
 
   private OdometryConsumer odometryConsumer;
 
@@ -204,7 +210,6 @@ public class SwerveSubsystem extends SubsystemBase
                   }
                 }, 
                 (log) -> {
-                  String[] moduleNames = {"FrontLeft", "FrontRight", "RearLeft", "RearRight"};
                   for (int i = 0; i < 4; i++) {
                     log.motor(moduleNames[i])
                       .voltage(swerveModules[i].inputs.driveMotorVoltage)
@@ -227,7 +232,6 @@ public class SwerveSubsystem extends SubsystemBase
                   }
                 }, 
                 (log) -> {
-                  String[] moduleNames = {"FrontLeft", "FrontRight", "RearLeft", "RearRight"};
                   for (int i = 0; i < 4; i++) {
                     log.motor(moduleNames[i])
                       .voltage(swerveModules[i].inputs.steerMotorVoltage)
@@ -252,11 +256,12 @@ public class SwerveSubsystem extends SubsystemBase
     }
 
     for (int i = 0; i < swerveModules.length; i++) {
-
-      if (Constants.currentMode != Mode.SIM) {
-        swerveModules[i].setModuleState(targetModuleStates[i], driveFeedforwards);
-      } else {
-        swerveModules[i].setModuleState(targetModuleStates[i]);
+      if (!Superstructure.getSelectedSwerveState().equals(SwerveStates.CHARACTERIZING)) {
+        if (Constants.currentMode != Mode.SIM) {
+          swerveModules[i].setModuleState(targetModuleStates[i], driveFeedforwards);
+        } else {
+          swerveModules[i].setModuleState(targetModuleStates[i]);
+        }
       }
 
       actualModuleStates[i] = swerveModules[i].getModuleState(); // Read actual module state
@@ -285,7 +290,8 @@ public class SwerveSubsystem extends SubsystemBase
         newGyroInput = gyroInputs.odometryYawPositions[i];
       } else {
         Twist2d gyroTwist = SwerveConstants.m_kinematics.toTwist2d(moduleDeltas);
-        newGyroInput = newGyroInput.plus(Rotation2d.fromRadians(gyroTwist.dtheta));
+        rawGyroRotation = rawGyroRotation.plus(Rotation2d.fromRadians(gyroTwist.dtheta));
+        newGyroInput = rawGyroRotation;
       }
 
       odometryConsumer.accept(odometrySampleTimestamps[i], newGyroInput, newModulePositions);
