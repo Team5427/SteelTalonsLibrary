@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.gyro;
+package team5427.frc.robot.subsystems.swerve.gyro;
 
 import edu.wpi.first.math.geometry.Rotation2d;
 import org.littletonrobotics.junction.AutoLog;

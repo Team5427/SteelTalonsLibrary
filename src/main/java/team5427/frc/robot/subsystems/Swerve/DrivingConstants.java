@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve;
+package team5427.frc.robot.subsystems.swerve;
 
 import edu.wpi.first.math.util.Units;
 import team5427.lib.drivers.LoggedTunableNumber;

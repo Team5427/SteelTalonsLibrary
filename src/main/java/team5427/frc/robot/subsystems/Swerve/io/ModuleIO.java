@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.io;
+package team5427.frc.robot.subsystems.swerve.io;
 
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.Volts;

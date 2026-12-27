@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.io.talon;
+package team5427.frc.robot.subsystems.swerve.io.talon;
 
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.MetersPerSecond;
@@ -32,9 +32,9 @@ import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.units.measure.Torque;
 import edu.wpi.first.units.measure.Voltage;
 import team5427.frc.robot.Constants;
-import team5427.frc.robot.subsystems.Swerve.SwerveConstants;
-import team5427.frc.robot.subsystems.Swerve.io.ModuleIO;
-import team5427.frc.robot.subsystems.Swerve.io.ModuleIO.ModuleIOInputs;
+import team5427.frc.robot.subsystems.swerve.SwerveConstants;
+import team5427.frc.robot.subsystems.swerve.io.ModuleIO;
+import team5427.frc.robot.subsystems.swerve.io.ModuleIO.ModuleIOInputs;
 import team5427.lib.motors.SteelTalonFX;
 
 public abstract class ModuleIOTalonFX implements ModuleIO {

@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve;
+package team5427.frc.robot.subsystems.swerve;
 
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.MetersPerSecond;
@@ -11,10 +11,10 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import org.ironmaple.simulation.drivesims.SwerveModuleSimulation;
 import org.littletonrobotics.junction.Logger;
 import team5427.frc.robot.Constants;
-import team5427.frc.robot.subsystems.Swerve.io.ModuleIO;
 import team5427.frc.robot.subsystems.Swerve.io.ModuleIOInputsAutoLogged;
-import team5427.frc.robot.subsystems.Swerve.io.talon.ModuleIOTalonFXReal;
-import team5427.frc.robot.subsystems.Swerve.io.talon.ModuleIOTalonFXSim;
+import team5427.frc.robot.subsystems.swerve.io.ModuleIO;
+import team5427.frc.robot.subsystems.swerve.io.talon.ModuleIOTalonFXReal;
+import team5427.frc.robot.subsystems.swerve.io.talon.ModuleIOTalonFXSim;
 
 public class SwerveModule {
   private ModuleIO io;
@@ -81,6 +81,7 @@ public class SwerveModule {
         break;
       case SIM:
         if (io != null) {
+          newState.optimize(inputs.absolutePosition);
           io.setModuleState(newState);
         }
         break;

@@ -26,9 +26,9 @@ import team5427.frc.robot.io.CharacterizationControls;
 import team5427.frc.robot.io.DriverProfiles;
 import team5427.frc.robot.io.OperatorControls;
 import team5427.frc.robot.io.PilotingControls;
-import team5427.frc.robot.subsystems.Swerve.DrivingConstants;
-import team5427.frc.robot.subsystems.Swerve.SwerveSubsystem;
 import team5427.frc.robot.subsystems.intake.IntakeSubsystem;
+import team5427.frc.robot.subsystems.swerve.DrivingConstants;
+import team5427.frc.robot.subsystems.swerve.SwerveSubsystem;
 import team5427.frc.robot.subsystems.vision.VisionSubsystem;
 import team5427.frc.robot.subsystems.vision.io.QuestNav;
 

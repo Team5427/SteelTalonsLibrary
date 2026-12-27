@@ -10,8 +10,8 @@ import org.team4206.battleaid.common.TunedJoystick;
 import org.team4206.battleaid.common.TunedJoystick.ResponseCurve;
 import team5427.frc.robot.Constants;
 import team5427.frc.robot.Constants.DriverConstants;
-import team5427.frc.robot.subsystems.Swerve.SwerveConstants;
-import team5427.frc.robot.subsystems.Swerve.SwerveSubsystem;
+import team5427.frc.robot.subsystems.swerve.SwerveConstants;
+import team5427.frc.robot.subsystems.swerve.SwerveSubsystem;
 
 public class ControlledChassisMovement extends Command {
 

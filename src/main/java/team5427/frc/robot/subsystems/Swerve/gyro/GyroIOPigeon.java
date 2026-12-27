@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.gyro;
+package team5427.frc.robot.subsystems.swerve.gyro;
 
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusCode;
@@ -12,8 +12,8 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import java.util.Queue;
 import team5427.frc.robot.Constants;
-import team5427.frc.robot.subsystems.Swerve.SwerveConstants;
-import team5427.frc.robot.subsystems.Swerve.io.talon.PhoenixOdometryThread;
+import team5427.frc.robot.subsystems.swerve.SwerveConstants;
+import team5427.frc.robot.subsystems.swerve.io.talon.PhoenixOdometryThread;
 
 public class GyroIOPigeon implements GyroIO {
   private Pigeon2 gyro;

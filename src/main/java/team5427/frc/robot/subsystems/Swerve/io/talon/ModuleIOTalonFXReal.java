@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.io.talon;
+package team5427.frc.robot.subsystems.swerve.io.talon;
 
 import edu.wpi.first.math.geometry.Rotation2d;
 import java.util.Queue;

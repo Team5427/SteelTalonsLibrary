@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.io.talon;
+package team5427.frc.robot.subsystems.swerve.io.talon;
 
 import static edu.wpi.first.units.Units.Degree;
 import static edu.wpi.first.units.Units.Rotation;
@@ -6,7 +6,8 @@ import static edu.wpi.first.units.Units.Rotation;
 import edu.wpi.first.math.geometry.Rotation2d;
 import java.util.Arrays;
 import org.ironmaple.simulation.drivesims.SwerveModuleSimulation;
-import team5427.frc.robot.subsystems.Swerve.io.ModuleIO.ModuleIOInputs;
+
+import team5427.frc.robot.subsystems.swerve.io.ModuleIO.ModuleIOInputs;
 import team5427.lib.motors.PhoenixUtil;
 
 public class ModuleIOTalonFXSim extends ModuleIOTalonFX {

@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve;
+package team5427.frc.robot.subsystems.swerve;
 
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.KilogramSquareMeters;

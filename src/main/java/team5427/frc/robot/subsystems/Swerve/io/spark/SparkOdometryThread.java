@@ -11,7 +11,7 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
-package team5427.frc.robot.subsystems.Swerve.io.spark;
+package team5427.frc.robot.subsystems.swerve.io.spark;
 
 import com.revrobotics.REVLibError;
 import com.revrobotics.spark.SparkBase;
@@ -23,7 +23,7 @@ import java.util.Queue;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.function.DoubleSupplier;
 import team5427.frc.robot.Constants;
-import team5427.frc.robot.subsystems.Swerve.SwerveSubsystem;
+import team5427.frc.robot.subsystems.swerve.SwerveSubsystem;
 
 /**
  * Provides an interface for asynchronously reading high-frequency measurements to a set of queues.

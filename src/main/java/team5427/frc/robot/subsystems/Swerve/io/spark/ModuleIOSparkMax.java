@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.io.spark;
+package team5427.frc.robot.subsystems.swerve.io.spark;
 
 import static edu.wpi.first.units.Units.Amp;
 import static edu.wpi.first.units.Units.MetersPerSecond;
@@ -21,8 +21,8 @@ import edu.wpi.first.wpilibj.DriverStation;
 import java.util.Queue;
 import java.util.function.DoubleSupplier;
 import team5427.frc.robot.Constants;
-import team5427.frc.robot.subsystems.Swerve.SwerveConstants;
-import team5427.frc.robot.subsystems.Swerve.io.ModuleIO;
+import team5427.frc.robot.subsystems.swerve.SwerveConstants;
+import team5427.frc.robot.subsystems.swerve.io.ModuleIO;
 import team5427.lib.motors.SimpleSparkMax;
 import team5427.lib.motors.SparkUtil;
 

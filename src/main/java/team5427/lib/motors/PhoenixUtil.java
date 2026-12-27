@@ -37,7 +37,7 @@ import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.motorsims.SimulatedBattery;
 import org.ironmaple.simulation.motorsims.SimulatedMotorController;
 import team5427.frc.robot.Constants;
-import team5427.frc.robot.subsystems.Swerve.SwerveConstants;
+import team5427.frc.robot.subsystems.swerve.SwerveConstants;
 
 public final class PhoenixUtil {
   /** Attempts to run the command until no error is produced. */

@@ -1,4 +1,4 @@
-package team5427.frc.robot.subsystems.Swerve.gyro;
+package team5427.frc.robot.subsystems.swerve.gyro;
 
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 
