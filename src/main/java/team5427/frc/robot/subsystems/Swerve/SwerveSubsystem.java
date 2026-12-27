@@ -48,7 +48,7 @@ import team5427.frc.robot.Superstructure.SwerveStates;
 import team5427.frc.robot.RobotPose;
 import team5427.frc.robot.Superstructure;
 import team5427.frc.robot.generated.TunerConstants;
-import team5427.frc.robot.subsystems.Swerve.gyro.GyroIOInputsAutoLogged;
+import team5427.frc.robot.subsystems.swerve.gyro.GyroIOInputsAutoLogged;
 import team5427.frc.robot.subsystems.swerve.gyro.GyroIO;
 import team5427.frc.robot.subsystems.swerve.gyro.GyroIOPigeon;
 import team5427.frc.robot.subsystems.swerve.gyro.GyroIOSim;
@@ -147,7 +147,7 @@ public class SwerveSubsystem extends SubsystemBase
             new SwerveModule(SwerveUtil.kRearLeftModuleIdx);
         swerveModules[SwerveUtil.kRearRightModuleIdx] =
             new SwerveModule(SwerveUtil.kRearRightModuleIdx);
-        gyro = new GyroIOPigeon();
+        gyro = new GyroIO() {};
         break;
       case SIM:
         kDriveSimulation =
@@ -212,7 +212,7 @@ public class SwerveSubsystem extends SubsystemBase
                 }, 
                 (log) -> {
                   for (int i = 0; i < 4; i++) {
-                    Logger.recordOutput("SysId/"+moduleNames[i]+"/Voltage", swerveModules[i].inputs.driveMotorVoltage.in(Volts));
+                    Logger.recordOutput("SysId/"+moduleNames[i]+"/DriveVoltage", swerveModules[i].inputs.driveMotorVoltage.in(Volts));
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/Position", swerveModules[i].inputs.currentModulePosition.distanceMeters);
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/LinearVelocity", swerveModules[i].inputs.driveMotorMetersPerSecond);
                   }
@@ -233,7 +233,7 @@ public class SwerveSubsystem extends SubsystemBase
                 }, 
                 (log) -> {
                   for (int i = 0; i < 4; i++) {
-                    Logger.recordOutput("SysId/"+moduleNames[i]+"/Voltage", swerveModules[i].inputs.driveMotorVoltage.in(Volts));
+                    Logger.recordOutput("SysId/"+moduleNames[i]+"/SteerVoltage", swerveModules[i].inputs.steerMotorVoltage.in(Volts));
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/AngleDegrees", swerveModules[i].inputs.steerPosition.getDegrees());
                   }
                 }, this));
@@ -263,8 +263,9 @@ public class SwerveSubsystem extends SubsystemBase
         }
       }
 
+      currentChassisSpeeds = SwerveConstants.m_kinematics.toChassisSpeeds(actualModuleStates);
       actualModuleStates[i] = swerveModules[i].getModuleState(); // Read actual module state
-      swerveModules[i].periodic(); // Update Module Inputs
+      swerveModules[i].periodic(); // Update Module Inputs`
     }
     // Unlock Odometry
     odometryLock.unlock();
@@ -287,6 +288,7 @@ public class SwerveSubsystem extends SubsystemBase
       Rotation2d newGyroInput = Rotation2d.kZero;
       if (gyroInputs.connected && gyro != null) {
         newGyroInput = gyroInputs.odometryYawPositions[i];
+        rawGyroRotation = newGyroInput;
       } else {
         Twist2d gyroTwist = SwerveConstants.m_kinematics.toTwist2d(moduleDeltas);
         rawGyroRotation = rawGyroRotation.plus(Rotation2d.fromRadians(gyroTwist.dtheta));
@@ -437,7 +439,6 @@ public class SwerveSubsystem extends SubsystemBase
   @Override
   public void setInputSpeeds(ChassisSpeeds robotRelativeSpeeds, DriveFeedforwards feedforwards) {
     this.inputChassisSpeeds = robotRelativeSpeeds;
-    System.out.println(driveFeedforwards.robotRelativeForcesXNewtons());
     this.driveFeedforwards = feedforwards;
   }
 

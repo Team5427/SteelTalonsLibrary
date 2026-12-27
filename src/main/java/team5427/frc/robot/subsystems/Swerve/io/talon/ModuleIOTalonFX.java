@@ -24,6 +24,7 @@ import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.numbers.N2;
+import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
@@ -59,7 +60,6 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
   protected StatusSignal<AngularVelocity> driveMotorVelocity;
 
   public ModuleIOTalonFX(SwerveModuleConstants moduleConstants, int moduleIdx) {
-    System.out.println(moduleConstants.DriveMotorGains);
     this.moduleIdx = moduleIdx;
     driveMotor = new SteelTalonFX(SwerveConstants.kSwerveUtilInstance.kDriveMotorIds[moduleIdx]);
     steerMotor = new SteelTalonFX(SwerveConstants.kSwerveUtilInstance.kSteerMotorIds[moduleIdx]);
@@ -165,8 +165,6 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
 
     BaseStatusSignal.waitForAll(
         0.02, absolutePosition, driveMotorPosition, steerMotorPosition, driveMotorVelocity);
-
-    System.out.println("New Module with idx: " + moduleIdx);
   }
 
   public ModuleIOTalonFX(int moduleIdx) {
@@ -214,8 +212,6 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
     steerMotorPosition = steerMotor.getTalonFX().getPosition();
 
     driveMotorVelocity = driveMotor.getTalonFX().getVelocity();
-
-    System.out.println("New Module with idx: " + moduleIdx);
 
     driveMotorVoltage = driveMotor.getTalonFX().getMotorVoltage();
     steerMotorVoltage = steerMotor.getTalonFX().getMotorVoltage();
@@ -312,7 +308,7 @@ public abstract class ModuleIOTalonFX implements ModuleIO {
     driveMotor.velocityTorqueCurrentFOCRequest.withFeedForward(
         Amps.of(
             (wheelTorque.in(NewtonMeter)
-                    / driveMotor.getTalonFX().getMotorKT().refresh().getValueAsDouble())
+                    / DCMotor.getKrakenX60Foc(1).KtNMPerAmp)
                 * (driveMotor.getMotorConfiguration().gearRatio.getMathematicalGearRatio())));
   }
 

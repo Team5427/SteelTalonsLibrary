@@ -11,7 +11,7 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import org.ironmaple.simulation.drivesims.SwerveModuleSimulation;
 import org.littletonrobotics.junction.Logger;
 import team5427.frc.robot.Constants;
-import team5427.frc.robot.subsystems.Swerve.io.ModuleIOInputsAutoLogged;
+import team5427.frc.robot.subsystems.swerve.io.ModuleIOInputsAutoLogged;
 import team5427.frc.robot.subsystems.swerve.io.ModuleIO;
 import team5427.frc.robot.subsystems.swerve.io.talon.ModuleIOTalonFXReal;
 import team5427.frc.robot.subsystems.swerve.io.talon.ModuleIOTalonFXSim;
@@ -38,7 +38,7 @@ public class SwerveModule {
         io = new ModuleIOTalonFXReal(index);
         break;
       case REPLAY:
-        io = new ModuleIOTalonFXReal(index);
+        io = new ModuleIO() {};
         break;
       default:
         break;
