@@ -4,17 +4,22 @@ import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Kilogram;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.MetersPerSecond;
-import static edu.wpi.first.units.Units.MetersPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Volts;
 
-import com.ctre.phoenix6.Utils;
-import com.ctre.phoenix6.swerve.SwerveDrivetrain.SwerveDriveState;
-import com.ctre.phoenix6.swerve.SwerveRequest;
-import com.ctre.phoenix6.swerve.SwerveRequest.NativeSwerveRequest;
-import com.ctre.phoenix6.swerve.jni.SwerveJNI;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+import org.ironmaple.simulation.drivesims.COTS;
+import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
+import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
+import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
+import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
+
 import com.pathplanner.lib.util.DriveFeedforwards;
 import com.pathplanner.lib.util.swerve.SwerveSetpoint;
 import com.pathplanner.lib.util.swerve.SwerveSetpointGenerator;
+
 import edu.wpi.first.hal.FRCNetComm.tInstances;
 import edu.wpi.first.hal.FRCNetComm.tResourceType;
 import edu.wpi.first.hal.HAL;
@@ -27,29 +32,18 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
-import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantLock;
-import java.util.function.Consumer;
-
 import lombok.Getter;
-import org.ironmaple.simulation.drivesims.COTS;
-import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
-import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
-import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
-import org.littletonrobotics.junction.AutoLogOutput;
-import org.littletonrobotics.junction.Logger;
 import team5427.frc.robot.Constants;
 import team5427.frc.robot.Constants.Mode;
-import team5427.frc.robot.Superstructure.SwerveStates;
 import team5427.frc.robot.RobotPose;
 import team5427.frc.robot.Superstructure;
+import team5427.frc.robot.Superstructure.SwerveStates;
 import team5427.frc.robot.generated.TunerConstants;
-import team5427.frc.robot.subsystems.swerve.gyro.GyroIOInputsAutoLogged;
 import team5427.frc.robot.subsystems.swerve.gyro.GyroIO;
+import team5427.frc.robot.subsystems.swerve.gyro.GyroIOInputsAutoLogged;
 import team5427.frc.robot.subsystems.swerve.gyro.GyroIOPigeon;
 import team5427.frc.robot.subsystems.swerve.gyro.GyroIOSim;
 import team5427.frc.robot.subsystems.swerve.io.talon.PhoenixOdometryThread;
@@ -215,6 +209,10 @@ public class SwerveSubsystem extends SubsystemBase
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/DriveVoltage", swerveModules[i].inputs.driveMotorVoltage.in(Volts));
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/Position", swerveModules[i].inputs.currentModulePosition.distanceMeters);
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/LinearVelocity", swerveModules[i].inputs.driveMotorMetersPerSecond);
+                    log.motor(moduleNames[i])
+                      .voltage(swerveModules[i].inputs.driveMotorVoltage)
+                      .linearPosition(Meters.of(swerveModules[i].inputs.currentModulePosition.distanceMeters))
+                      .linearVelocity(MetersPerSecond.of(swerveModules[i].inputs.driveMotorMetersPerSecond));
                   }
                 }, this));
     m_steerSysId =
@@ -235,6 +233,9 @@ public class SwerveSubsystem extends SubsystemBase
                   for (int i = 0; i < 4; i++) {
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/SteerVoltage", swerveModules[i].inputs.steerMotorVoltage.in(Volts));
                     Logger.recordOutput("SysId/"+moduleNames[i]+"/AngleDegrees", swerveModules[i].inputs.steerPosition.getDegrees());
+                    log.motor(moduleNames[i])
+                      .voltage(swerveModules[i].inputs.steerMotorVoltage)
+                      .angularPosition(Degrees.of(swerveModules[i].inputs.steerPosition.getDegrees()));
                   }
                 }, this));
   }
@@ -263,10 +264,10 @@ public class SwerveSubsystem extends SubsystemBase
         }
       }
 
-      currentChassisSpeeds = SwerveConstants.m_kinematics.toChassisSpeeds(actualModuleStates);
       actualModuleStates[i] = swerveModules[i].getModuleState(); // Read actual module state
       swerveModules[i].periodic(); // Update Module Inputs`
     }
+    currentChassisSpeeds = SwerveConstants.m_kinematics.toChassisSpeeds(actualModuleStates);
     // Unlock Odometry
     odometryLock.unlock();
 
@@ -444,8 +445,12 @@ public class SwerveSubsystem extends SubsystemBase
 
   @Override
   public Rotation2d getGyroRotation() {
+      Rotation2d rotation =
+          gyroInputs.connected
+              ? gyroInputs.yawPosition
+              : rawGyroRotation;
 
-    return gyroInputs.yawPosition.plus(gyroOffset);
+      return rotation.plus(gyroOffset);
   }
 
   public Rotation2d getRawGyroRotation() {

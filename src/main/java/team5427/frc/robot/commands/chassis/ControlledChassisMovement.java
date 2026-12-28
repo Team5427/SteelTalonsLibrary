@@ -1,15 +1,17 @@
 package team5427.frc.robot.commands.chassis;
 
+import org.littletonrobotics.junction.Logger;
+import org.team4206.battleaid.common.TunedJoystick;
+import org.team4206.battleaid.common.TunedJoystick.ResponseCurve;
+
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import org.littletonrobotics.junction.Logger;
-import org.team4206.battleaid.common.TunedJoystick;
-import org.team4206.battleaid.common.TunedJoystick.ResponseCurve;
 import team5427.frc.robot.Constants;
 import team5427.frc.robot.Constants.DriverConstants;
+import team5427.frc.robot.subsystems.swerve.DrivingConstants;
 import team5427.frc.robot.subsystems.swerve.SwerveConstants;
 import team5427.frc.robot.subsystems.swerve.SwerveSubsystem;
 
@@ -43,6 +45,7 @@ public class ControlledChassisMovement extends Command {
   @Override
   public void initialize() {
     controlledAngle = swerveSubsystem.getGyroRotation();
+    DrivingConstants.kRotationController.reset(controlledAngle.getRadians());
   }
 
   @Override

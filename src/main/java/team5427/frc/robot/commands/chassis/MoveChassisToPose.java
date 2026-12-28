@@ -1,18 +1,19 @@
 package team5427.frc.robot.commands.chassis;
 
+import org.littletonrobotics.junction.Logger;
+import org.team4206.battleaid.common.TunedJoystick;
+import org.team4206.battleaid.common.TunedJoystick.ResponseCurve;
+
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import org.littletonrobotics.junction.Logger;
-import org.team4206.battleaid.common.TunedJoystick;
-import org.team4206.battleaid.common.TunedJoystick.ResponseCurve;
 import team5427.frc.robot.Constants.DriverConstants;
+import team5427.frc.robot.RobotPose;
 import team5427.frc.robot.subsystems.swerve.DrivingConstants;
 import team5427.frc.robot.subsystems.swerve.SwerveConstants;
 import team5427.frc.robot.subsystems.swerve.SwerveSubsystem;
-import team5427.frc.robot.RobotPose;
 
 public class MoveChassisToPose extends Command {
 
@@ -41,7 +42,18 @@ public class MoveChassisToPose extends Command {
   }
 
   @Override
-  public void initialize() {}
+  public void initialize() {
+    Pose2d currentPose = RobotPose.getInstance().getAdaptivePose();
+
+    double distance =
+        targetPose.getTranslation()
+            .getDistance(currentPose.getTranslation());
+
+    DrivingConstants.kTranslationalController.reset(distance);
+
+    DrivingConstants.kRotationController.reset(
+        currentPose.getRotation().getRadians());
+  }
 
   @Override
   public void execute() {
@@ -69,12 +81,11 @@ public class MoveChassisToPose extends Command {
             robotPose.getRotation().getRadians(), targetPose.getRotation().getRadians());
 
     ChassisSpeeds driverSpeeds =
-        swerveSubsystem.getDriveSpeeds(
+        ChassisSpeeds.fromFieldRelativeSpeeds(
             vx,
             vy,
             omegaRadiansPerSecond,
-            dampener,
-            swerveSubsystem.getGyroRotation().unaryMinus());
+            swerveSubsystem.getGyroRotation());
 
     if (joy.getLeftTriggerAxis() >= 0.1) {
       driverSpeeds = new ChassisSpeeds(0, 0, 0);
